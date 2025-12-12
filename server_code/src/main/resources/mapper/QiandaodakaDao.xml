@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.QiandaodakaDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.QiandaodakaEntity" id="qiandaodakaMap">
+        <result property="kaoqinmingcheng" column="kaoqinmingcheng"/>
+        <result property="kaoqinzhuti" column="kaoqinzhuti"/>
+        <result property="qiandaoshijian" column="qiandaoshijian"/>
+        <result property="kaoqinzhuangtai" column="kaoqinzhuangtai"/>
+        <result property="xuehao" column="xuehao"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.QiandaodakaView" >
+
+		SELECT  qiandaodaka.* FROM qiandaodaka  qiandaodaka 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.QiandaodakaView" >
+		SELECT * FROM qiandaodaka  qiandaodaka <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
